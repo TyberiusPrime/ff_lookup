@@ -1,3 +1,43 @@
-fn main() {
-    println!("Hello, world!");
+use std::env;
+use std::process::ExitCode;
+
+include!(concat!(env!("OUT_DIR"), "/lookups.rs"));
+
+fn main() -> ExitCode {
+    let args: Vec<String> = env::args().collect();
+
+    match args.len() {
+        1 => {
+            println!("Available lookups:\n");
+            for (name, _) in LOOKUPS {
+                println!("  {name}");
+            }
+            ExitCode::SUCCESS
+        }
+        2 => {
+            let name = &args[1];
+            match LOOKUPS.iter().find(|(n, _)| n == name) {
+                Some((_, content)) => {
+                    termimad::print_text(content);
+                    ExitCode::SUCCESS
+                }
+                None => {
+                    eprintln!("unknown lookup: {name}");
+                    eprintln!(
+                        "available: {}",
+                        LOOKUPS
+                            .iter()
+                            .map(|(n, _)| *n)
+                            .collect::<Vec<_>>()
+                            .join(", ")
+                    );
+                    ExitCode::FAILURE
+                }
+            }
+        }
+        _ => {
+            eprintln!("usage: ff-lookup [name]");
+            ExitCode::FAILURE
+        }
+    }
 }

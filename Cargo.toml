@@ -3,4 +3,9 @@ name = "ff_lookup"
 version = "0.1.0"
 edition = "2024"
 
+[[bin]]
+name = "ff-lookup"
+path = "src/main.rs"
+
 [dependencies]
+termimad = "0.31"
