@@ -43,19 +43,26 @@
       in
       rec {
         # `nix build`
-        packages.ff_lookup = naersk-lib.buildPackage {
-          pname = "ff_lookup";
-          root = ./.;
-          nativeBuildInputs = with pkgs; [
+        packages.ff_lookup = pkgs.symlinkJoin {
+          name = "ff-lookup";
+          paths = [
+            (naersk-lib.buildPackage {
+              pname = "ff_lookup";
+              root = ./.;
+              nativeBuildInputs = with pkgs; [
+              ];
+              buildInputs = with pkgs; [
+              ];
+              release = true;
+              CARGO_PROFILE_RELEASE_debug = "0";
+              COMMIT_HASH = self.rev or (pkgs.lib.removeSuffix "-dirty" self.dirtyRev or "unknown-not-in-git");
+              NIX_RAPIDGZIP = "${pkgs.rapidgzip}/bin/rapidgzip";
+            })
           ];
-          buildInputs = with pkgs; [
-            #openssl
-          ];
-          release = true;
-          CARGO_PROFILE_RELEASE_debug = "0";
-          COMMIT_HASH = self.rev or (pkgs.lib.removeSuffix "-dirty" self.dirtyRev or "unknown-not-in-git");
-          NIX_RAPIDGZIP = "${pkgs.rapidgzip}/bin/rapidgzip";
-
+          nativeBuildInputs = [ pkgs.installShellFiles ];
+          postBuild = ''
+            installShellCompletion --fish ${./completions/ff-lookup.fish}
+          '';
         };
         packages.check = naersk-lib.buildPackage {
           src = ./.;

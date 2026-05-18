@@ -6,6 +6,13 @@ include!(concat!(env!("OUT_DIR"), "/lookups.rs"));
 fn main() -> ExitCode {
     let args: Vec<String> = env::args().collect();
 
+    if args.len() > 1 && args[1] == "--complete" {
+        for (name, _) in LOOKUPS {
+            println!("{name}");
+        }
+        return ExitCode::SUCCESS;
+    }
+
     match args.len() {
         1 => {
             println!("Available lookups:\n");
@@ -36,7 +43,7 @@ fn main() -> ExitCode {
             }
         }
         _ => {
-            eprintln!("usage: ff-lookup [name]");
+            eprintln!("usage: ff-lookup [--complete] [name]");
             ExitCode::FAILURE
         }
     }
