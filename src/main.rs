@@ -18,7 +18,7 @@ fn main() -> ExitCode {
             let name = &args[1];
             match LOOKUPS.iter().find(|(n, _)| n == name) {
                 Some((_, content)) => {
-                    termimad::print_text(content);
+                    print_content(content);
                     ExitCode::SUCCESS
                 }
                 None => {
@@ -40,4 +40,10 @@ fn main() -> ExitCode {
             ExitCode::FAILURE
         }
     }
+}
+
+fn print_content(content: &str) {
+    let mut skin = termimad::MadSkin::default();
+    skin.headers[0].align = termimad::Alignment::Left;
+    skin.print_text(content);
 }
