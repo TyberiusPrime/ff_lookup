@@ -1,5 +1,6 @@
 # SAM tags
 
+# Spec
 | Tag | Type | Description |
 |:---:|:----:|:-------------------------------------------------------------------|
 | AM | i | Smallest template-independent mapping quality in the template |
@@ -68,3 +69,18 @@
 | X? | ? | Reserved for end users |
 | Y? | ? | Reserved for end users |
 | Z? | ? | Reserved for end users |
+
+
+
+## Cell Ranger
+
+| Tag | Type | Description |
+|:---:|:----:|:-------------------------------------------------------------------|
+| CB | Z | Chromium cellular barcode sequence that is error-corrected and confirmed against a list of known-good barcode sequences. For multiplex Flex, the cellular barcode is a combination of the 10x GEM Barcode and Probe Barcode sequences. | 
+| CR | Z | Chromium cellular barcode sequence as reported by the sequencer. For multiplex Flex, the cellular barcode is a combination of the 10x GEM Barcode and Probe Barcode sequences. | 
+| CY | Z | Chromium cellular barcode read quality. For multiplex Flex, the cellular barcode is a combination of the 10x GEM Barcode and Probe Barcode sequences. Phred scores as reported by sequencer. | 
+| UB | Z | (UMI, corrected) Chromium molecular barcode sequence that is error-corrected among other molecular barcodes with the same cellular barcode and gene alignment. | 
+| UR | Z | (UMI, raw) Chromium molecular barcode sequence as reported by the sequencer. | 
+| UY | Z | (UMI, quality) Chromium molecular barcode read quality. Phred scores as reported by sequencer. | 
+| TR | Z | Trimmed sequence. For the Single Cell 3' v1 chemistry, this is trailing sequence following the UMI on Read 2. For the Single Cell 3' v2 chemistry, this is trailing sequence following the cell and molecular barcodes on Read 1. | 
+| RG | Z | Identifies the read group, indicating the library source of each read. | 
