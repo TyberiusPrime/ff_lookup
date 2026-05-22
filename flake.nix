@@ -38,7 +38,14 @@
 
         bacon = pkgs.bacon;
 
-       
+        lookup-data = pkgs.stdenvNoCC.mkDerivation {
+          name = "ff-lookup-data";
+          src = ./lookup;
+          installPhase = ''
+            mkdir $out
+            cp -r $src/. $out/
+          '';
+        };
 
       in
       rec {
@@ -59,9 +66,10 @@
               NIX_RAPIDGZIP = "${pkgs.rapidgzip}/bin/rapidgzip";
             })
           ];
-          nativeBuildInputs = [ pkgs.installShellFiles ];
+          nativeBuildInputs = [ pkgs.installShellFiles pkgs.makeWrapper ];
           postBuild = ''
-            installShellCompletion --fish ${./completions/ff-lookup.fish}
+            wrapProgram $out/bin/ff --set FF_LOOKUP_DIR ${lookup-data}
+            installShellCompletion --fish ${./completions/ff.fish}
           '';
         };
         packages.check = naersk-lib.buildPackage {
@@ -96,7 +104,7 @@
           COMMIT_HASH = self.rev or (pkgs.lib.removeSuffix "-dirty" self.dirtyRev or "unknown-not-in-git");
           # we only link with mold in our dev environment for build speed. CI can use the old school rust linker
           shellHook = ''
-            # Set shell for cmake builds
+            export FF_LOOKUP_DIR="./lookup"
           '';
           # supply the specific rust version
           nativeBuildInputs = [
